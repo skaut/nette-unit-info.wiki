@@ -21,7 +21,7 @@ Jako jedna ze závislostí se vám stáhne i knihovna pro práci se Skautisem a 
 
 ```
 extensions:
-     - skautis: Skautis\Nette\SkautisExtension
+        skautis: Skautis\Nette\SkautisExtension
 
 skautis:
 	applicationId : *vaše appId, které obdržíte od správců Skautisu*
