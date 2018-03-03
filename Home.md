@@ -1,3 +1,5 @@
+**Postup níže zatím není funkční. Musí ještě proběhnout přejmenování balíčku.**
+
 ## Popis ##
 
 Nette doplněk (vyžaduje Nette 2.3 a PHP 5.4) s podporou DI. Zajišťuje výpis informací o jednotkách ze Skautisu. Pro zobrazení map využívá API *mapy.cz* a náborové informace o jednotkách. Výpis informací je cacheován, aby nedošlo k přetěžování Skautisu. Dobu cachování je možné nastavit, stejně jako některé další vlastnosti (vizte níže).
@@ -13,7 +15,7 @@ Obě komponenty jsou spojeny do jednoho celku, preferována je instalace pomocí
 
 
 ```
-composer require basnik/skautis-unit-contacts
+composer require skautis/skautis-unit-contacts
 
 ```
 
