@@ -15,7 +15,7 @@ Obě komponenty jsou spojeny do jednoho celku, preferována je instalace pomocí
 
 
 ```
-composer require skautis/skautis-unit-contacts
+composer require skautis/nette-unit-info
 
 ```
 
@@ -42,7 +42,7 @@ Nyní je čas komponenty pomocí DI začlenit do Nette. Do *app/config.neon* př
 
 ```
 extensions:
-    unitDetails: Basnik\SkautisUnitContacts\Extension
+    unitDetails: Skautis\NetteUnitInfo\Extension
 ```
 
 A je to. Můžeme zkusit komponenty použít.
@@ -71,10 +71,10 @@ Pro správné fungování si ale ještě musíme injektovat továrnu *skautisMap
 ```
 class MyPresenter extends OtherPresenter{
 
-    /** @var \Basnik\SkautisUnitContacts\ISubunitsMapControlFactory */
+    /** @var \Skautis\NetteUnitInfo\ISubunitsMapControlFactory */
     protected $skautisMapFactory;
 
-    public function __construct(\Basnik\SkautisUnitContacts\ISubunitsMapControlFactory $mapFactory) {
+    public function __construct(\Skautis\NetteUnitInfo\ISubunitsMapControlFactory $mapFactory) {
         parent::__construct();
 		
         $this->skautisMapFactory = $mapFactory;
@@ -99,7 +99,7 @@ Postup je v podstatě stejný. Jako parametr předáme id jednotky, jejíž deta
 a pro vytvoření komponenty si injektujeme jinou továrnu:
 
 ```
-\Basnik\SkautisUnitContacts\IUnitDetailControlFactory
+\Skautis\NetteUnitInfo\IUnitDetailControlFactory
 ```
 
 
