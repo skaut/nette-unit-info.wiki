@@ -1,5 +1,3 @@
-**Postup níže zatím není funkční. Musí ještě proběhnout přejmenování balíčku.**
-
 ## Popis ##
 
 Nette doplněk (vyžaduje Nette 2.3 a PHP 5.4) s podporou DI. Zajišťuje výpis informací o jednotkách ze Skautisu. Pro zobrazení map využívá API *mapy.cz* a náborové informace o jednotkách. Výpis informací je cacheován, aby nedošlo k přetěžování Skautisu. Dobu cachování je možné nastavit, stejně jako některé další vlastnosti (vizte níže).
@@ -16,7 +14,6 @@ Obě komponenty jsou spojeny do jednoho celku, preferována je instalace pomocí
 
 ```
 composer require skautis/nette-unit-info
-
 ```
 
 Jako jedna ze závislostí se vám stáhne i knihovna pro práci se Skautisem a rozšíření pro Skautis v Nette. Ty je nutné nakonfigurovat v *app/config.neon*:
@@ -27,14 +24,12 @@ extensions:
 
 skautis:
 	applicationId : *vaše appId, které obdržíte od správců Skautisu*
-
 ```
 
 
 Pro správné zobrazení map je potřeba do kódu vašich stránek vložit skript, který se nachází v souboru 
 ```
 src/assets/unitMap.js
-
 ```
 Způsob vložení je na vás, můžete využít assets loader nebo soubor prostě zkopírovat do adresáře přístupného z webu a do stránek vložit *<script>* tag. API *mapy.cz* bude poté připojeno automaticky, není již nutné ho připojovat zvlášť.
 
@@ -107,13 +102,13 @@ a pro vytvoření komponenty si injektujeme jinou továrnu:
 
 **Doba cachování**
 
-Standardní doba, po kterou se data ze Skautisu cachují, jsou 2 dny. Pokud potřebujeme nastavit delší, nebo naopak kratší, můžeme délku *v minutách* nastavit jako druhý parametr komponentě v šabloně:
+Standardní doba, po kterou se data ze Skautisu cachují, jsou 2 dny. Pokud potřebujeme nastavit delší, nebo naopak kratší, můžeme délku *v minutách* nastavit v našem _config.neon_ souboru:
 
 ```
-{control myMap 1234,60}
-
+unitDetails:
+    cacheTime: 60
 ```
-Toto bude údaje cachovat pouze 60 minut. Postup funguje na obě komponenty.
+Toto bude údaje cachovat pouze 60 minut. Nastavení se týká všech komponent.
 
 **Šablona pro výpis komponenty**
 
@@ -125,7 +120,6 @@ protected function createComponentMyMap(){
    $myMap->setTemplateFile(__DIR__."/path/to/your/template.latte");
    return $myMap;
 }
-
 ```
 Toto rovněž funguje pro obě komponenty.
 
