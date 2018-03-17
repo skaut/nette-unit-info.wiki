@@ -79,7 +79,7 @@ class MyPresenter extends OtherPresenter{
 
 Mapy od Seznamu vyžadují definovanou výšku elementu, kde se mají zobrazovat, pro začátek tedy do našeho css souboru se styly vložíme následující:
 ```
-.map{
+.skautisUnitMap{
     height:380px;
 }
 ```
